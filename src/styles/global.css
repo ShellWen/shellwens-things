@@ -107,16 +107,16 @@
   @apply flex items-end justify-between gap-6 mb-8 max-sm:block max-sm:mb-6;
   & > * { @apply min-w-0; }
   & > div > p { @apply mb-3; }
-  & > p { @apply max-w-104 flex-[0_1_42%] text-muted text-sm leading-relaxed max-sm:mt-4 max-sm:max-w-none; }
+  & > p { @apply max-w-104 flex-[0_1_42%] text-muted text-sm/relaxed max-sm:mt-4 max-sm:max-w-none; }
 }
 @utility eyebrow {
-  @apply text-muted font-sans text-xs leading-normal tracking-wide;
+  @apply text-muted font-sans text-xs/normal tracking-wide;
 }
 @utility panel {
   @apply min-w-0 bg-surface border border-solid border-line rounded-panel p-6 max-sm:p-5;
 }
 @utility button {
-  @apply inline-flex items-center justify-center gap-2 min-h-11 max-w-full px-4 py-2.5 border border-solid border-control rounded-control bg-surface text-ink font-sans text-sm leading-relaxed font-semibold no-underline text-center transition-[background-color,border-color] duration-140 ease-gentle;
+  @apply inline-flex items-center justify-center gap-2 min-h-11 max-w-full px-4 py-2.5 border border-solid border-control rounded-control bg-surface text-ink font-sans font-semibold no-underline text-center transition-[background-color,border-color] duration-140 ease-gentle text-sm/relaxed;
   &:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']) { @apply bg-soft; }
   &:is(:disabled, [aria-disabled='true']) { @apply cursor-not-allowed text-muted bg-soft border-line no-underline; }
   &:active:not(:disabled):not([aria-disabled='true']) { box-shadow: inset 0 0 0 2px currentColor; }
@@ -132,10 +132,10 @@
   &:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']) { @apply bg-soft; }
 }
 @utility pill {
-  @apply inline-flex items-center rounded-tag bg-soft text-ink px-2.5 py-1 text-xs leading-normal;
+  @apply inline-flex items-center rounded-tag bg-soft text-ink px-2.5 py-1 text-xs/normal;
 }
 @utility field {
-  @apply w-full min-h-11 px-3 py-2.5 border border-solid border-control rounded-control bg-surface text-ink text-base leading-normal;
+  @apply w-full min-h-11 px-3 py-2.5 border border-solid border-control rounded-control bg-surface text-ink text-base/normal;
   &::placeholder { @apply text-muted opacity-100; }
   &[aria-invalid='true'] { @apply border-danger; }
 }
@@ -158,6 +158,6 @@
   & > [aria-pressed='true']:not(:disabled):not([aria-disabled='true']) { @apply bg-accent text-on-accent; }
 }
 @utility dialog-panel {
-  @apply m-auto w-[calc(100%_-_--spacing(10))] max-w-160 max-h-[calc(100dvh_-_--spacing(10))] overflow-auto p-6 border border-control rounded-frame bg-surface text-ink;
+  @apply m-auto w-[calc(100%-(--spacing(10)))] max-w-160 max-h-[calc(100dvh-(--spacing(10)))] overflow-auto p-6 border border-control rounded-frame bg-surface text-ink;
   &::backdrop { background: rgb(36 31 29 / .55); }
 }

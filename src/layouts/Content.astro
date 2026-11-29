@@ -34,13 +34,13 @@ const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_sv
       <header class="mb-10 max-sm:mb-6">
         <h1
           id="article-title"
-          class="mt-4 mb-6 text-4xl leading-tight font-bold tracking-tight wrap-anywhere sm:text-5xl max-sm:mt-0 max-sm:mb-5 max-sm:text-3xl max-sm:leading-snug"
+          class="mt-4 mb-6 font-bold tracking-tight wrap-anywhere text-4xl/tight sm:text-5xl max-sm:mt-0 max-sm:mb-5 max-sm:text-3xl/snug"
           transition:name={`title-${slug}`}
           data-pagefind-meta="title"
         >
           {title}
         </h1>
-        <div id="article-metadata" class="flex flex-wrap gap-x-6 gap-y-2 text-sm leading-relaxed text-muted max-sm:gap-x-4 max-sm:text-xs">
+        <div id="article-metadata" class="flex flex-wrap gap-x-6 gap-y-2 text-sm/relaxed text-muted max-sm:gap-x-4 max-sm:text-xs">
           <div id="pub-date" transition:name={`pub-date-${slug}`} class={metadataItemClass} title="最初发布日期">
             <IconCalendarToday aria-hidden="true" />
             <span class="sr-only">发布于 </span>
@@ -64,8 +64,8 @@ const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_sv
         </div>
       </div>
       <footer class="mt-12 border-t border-line pt-7" aria-labelledby="copyright-notice">
-        <h2 id="copyright-notice" class="mb-4 text-xl leading-snug font-semibold">版权声明</h2>
-        <p id="copyright-text" class="text-sm leading-relaxed text-muted">
+        <h2 id="copyright-notice" class="mb-4 font-semibold text-xl/snug">版权声明</h2>
+        <p id="copyright-text" class="text-sm/relaxed text-muted">
           本页面内容，除特别声明外，均采用{' '}
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer" class="link">
             CC BY-NC-SA 4.0 Deed
@@ -75,8 +75,8 @@ const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_sv
       </footer>
       <section class="mt-12 border-t border-line pt-7" aria-labelledby="comments-area-divider" data-pagefind-ignore>
         <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h2 id="comments-area-divider" class="text-xl leading-snug font-semibold">评论区</h2>
-          <p class="ml-auto text-sm leading-relaxed text-muted">
+          <h2 id="comments-area-divider" class="font-semibold text-xl/snug">评论区</h2>
+          <p class="ml-auto text-sm/relaxed text-muted">
             由{' '}
             <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener noreferrer" class="link">
               giscus
@@ -85,7 +85,7 @@ const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_sv
           </p>
         </div>
         <Comments id="comments-area" term={term} client:only="svelte" />
-        <noscript id="comments-area-noscript" class="text-sm leading-relaxed text-muted">
+        <noscript id="comments-area-noscript" class="text-sm/relaxed text-muted">
           评论区需要 JavaScript 支持，但您的浏览器不支持 JavaScript 或 JavaScript 被禁用了。
           <br />
           请开启 JavaScript 或者使用支持 JavaScript 的浏览器。

@@ -19,9 +19,9 @@ const statuses = [
   { classes: 'text-danger bg-danger-soft', symbol: '×', label: '错误' },
   { classes: 'text-info bg-info-soft', symbol: 'i', label: '提示' },
 ]
-const themeButtonClasses = 'min-h-11 min-w-[50px] px-2.5 py-1.5 border-0 rounded-tag text-muted bg-transparent text-[14px] font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent hover:not-aria-pressed:bg-surface hover:not-aria-pressed:text-accent max-sm:min-w-11 max-sm:px-1.5'
+const themeButtonClasses = 'min-h-11 min-w-12.5 px-2.5 py-1.5 border-0 rounded-tag text-muted bg-transparent text-[14px] font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent hover:not-aria-pressed:bg-surface hover:not-aria-pressed:text-accent max-sm:min-w-11 max-sm:px-1.5'
 const searchLinkClasses = 'group flex items-center justify-between gap-4 min-h-11 py-4 text-accent text-[16px] underline underline-offset-4'
-const arrowClasses = 'shrink-0 transition-transform duration-[140ms] ease-gentle group-hover:translate-x-0.5 motion-reduce:translate-x-0'
+const arrowClasses = 'shrink-0 transition-transform duration-140 ease-gentle group-hover:translate-x-0.5 motion-reduce:translate-x-0'
 const statusClasses = 'flex gap-3 p-5 rounded-panel text-[14px] leading-[1.7]'
 const accessibilityNumberClasses = 'block mb-4 text-accent font-mono text-[32px] leading-[1.2] max-sm:text-[28px] max-sm:mb-3'
 ---
@@ -36,9 +36,9 @@ const accessibilityNumberClasses = 'block mb-4 text-accent font-mono text-[32px]
     <title>ShellWen 设计系统</title>
   </head>
   <body>
-    <a class="fixed z-10 top-2 left-5 -translate-y-[150%] px-4 py-2.5 bg-ink text-canvas rounded-control focus:translate-y-0" href="#main-content">跳到主要内容</a>
+    <a class="fixed z-10 top-2 left-5 translate-y-[-150%] px-4 py-2.5 bg-ink text-canvas rounded-control focus:translate-y-0" href="#main-content">跳到主要内容</a>
     <header class="sticky top-0 z-5 bg-canvas border-0 border-b border-solid border-line">
-      <div class="max-w-[1440px] min-h-20 mx-auto px-8 py-3 flex items-center gap-6 max-lg:px-6 max-lg:gap-4 max-sm:min-h-[76px] max-sm:px-5 max-sm:py-2.5 max-sm:gap-3">
+      <div class="max-w-360 min-h-20 mx-auto px-8 py-3 flex items-center gap-6 max-lg:px-6 max-lg:gap-4 max-sm:min-h-19 max-sm:px-5 max-sm:py-2.5 max-sm:gap-3">
         <a class="inline-flex items-center min-h-11 text-[23px] font-extrabold tracking-[-.055em] no-underline max-sm:text-[20px]" href="#overview" aria-label="ShellWen 设计系统总览">ShellWen<span class="text-accent" aria-hidden="true">.</span></a>
         <span class="text-[14px] text-muted max-sm:hidden">设计系统 / 规范示例</span>
         <a class="group inline-flex items-center gap-3 min-h-11 ml-auto text-[14px] no-underline hover:underline hover:underline-offset-4 max-sm:gap-1" href="/">返回首页 <span class:list={[arrowClasses, 'max-sm:hidden']} aria-hidden="true">↗</span></a>
@@ -49,7 +49,7 @@ const accessibilityNumberClasses = 'block mb-4 text-accent font-mono text-[32px]
       </div>
     </header>
 
-    <div class="grid grid-cols-[176px_minmax(0,1fr)] gap-12 max-w-[1440px] mx-auto px-8 lg:max-[1200px]:grid-cols-[152px_minmax(0,1fr)] lg:max-[1200px]:gap-8 max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-0 max-lg:px-6 max-sm:px-5">
+    <div class="grid grid-cols-[176px_minmax(0,1fr)] gap-12 max-w-360 mx-auto px-8 lg:max-[1200px]:grid-cols-[152px_minmax(0,1fr)] lg:max-[1200px]:gap-8 max-lg:grid-cols-[minmax(0,1fr)] max-lg:gap-0 max-lg:px-6 max-sm:px-5">
       <aside class="self-start sticky top-28 py-8 max-lg:static max-lg:min-w-0 max-lg:pt-4 max-lg:pb-0">
         <nav aria-label="设计系统章节">
           <p class="eyebrow max-lg:hidden">内容索引 / 01—07</p>
@@ -98,7 +98,7 @@ const accessibilityNumberClasses = 'block mb-4 text-accent font-mono text-[32px]
                   <label class="block mb-2 text-[14px] font-semibold" for="ds-name">称呼 <span class="text-muted font-normal">（选填）</span></label>
                   <input class="field" id="ds-name" name="name" type="text" placeholder="希望我们怎么称呼你" autocomplete="off" />
                 </div>
-                <label class="flex items-center gap-2.5 min-h-11 mt-2 mb-4 text-[14px] cursor-pointer" for="ds-option"><input class="shrink-0 w-5 h-5 m-0 accent-accent" id="ds-option" type="checkbox" checked /><span>示例选项</span></label>
+                <label class="flex items-center gap-2.5 min-h-11 mt-2 mb-4 text-[14px] cursor-pointer" for="ds-option"><input class="shrink-0 size-5 m-0 accent-accent" id="ds-option" type="checkbox" checked /><span>示例选项</span></label>
                 <div class="flex flex-wrap gap-3"><button id="ds-validate" class="button button-primary" type="submit" disabled>校验示例</button><button class="button" type="reset">重置</button></div>
                 <p id="ds-form-feedback" class="mt-4 p-3 rounded-control bg-soft text-muted text-[14px] leading-[1.6] data-[state=danger]:text-danger data-[state=danger]:bg-danger-soft data-[state=success]:text-success data-[state=success]:bg-success-soft" aria-live="polite" aria-atomic="true">输入邮箱后，试试校验。</p>
               </form>
@@ -108,7 +108,7 @@ const accessibilityNumberClasses = 'block mb-4 text-accent font-mono text-[32px]
 
           <div class="grid grid-cols-2 gap-4 mt-6 max-sm:grid-cols-1 max-sm:gap-3" aria-label="反馈状态静态示例">
             {statuses.map(({ classes, symbol, label }) => (
-              <div class:list={[statusClasses, classes]}><span class="flex flex-[0_0_20px] items-center justify-center w-5 h-5 mt-0.5 border border-solid border-current rounded-[50%] font-bold leading-none" aria-hidden="true">{symbol}</span><strong>{label}<span class="text-[12px] font-normal"> · 状态示例</span></strong></div>
+              <div class:list={[statusClasses, classes]}><span class="flex flex-[0_0_20px] items-center justify-center size-5 mt-0.5 border border-solid border-current rounded-[50%] font-bold leading-none" aria-hidden="true">{symbol}</span><strong>{label}<span class="text-[12px] font-normal"> · 状态示例</span></strong></div>
             ))}
           </div>
           <div class="panel flex items-center justify-between flex-wrap gap-6 mt-6">

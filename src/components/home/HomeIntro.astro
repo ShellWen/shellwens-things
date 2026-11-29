@@ -23,7 +23,7 @@ const bear = await getImage({ src: homeFront, format: 'avif', quality: 60, width
       <p class="mt-4 text-sm max-sm:mt-3">
         颉文 <span class="ml-2 font-mono text-muted">/ xié wén /</span>
       </p>
-      <p class="mt-8 text-2xl leading-relaxed font-medium max-sm:mt-6 max-sm:text-xl">
+      <p class="mt-8 font-medium text-2xl/relaxed max-sm:mt-6 max-sm:text-xl">
         写点不无聊的代码，<br />有时假装自己是<strong class="font-medium underline decoration-accent decoration-2 underline-offset-6">小动物。</strong>
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 max-sm:mt-6 max-sm:gap-x-4 max-sm:gap-y-2">
@@ -38,7 +38,7 @@ const bear = await getImage({ src: homeFront, format: 'avif', quality: 60, width
         class="relative isolate grid w-full max-w-80 justify-items-center before:absolute before:inset-[32%_2%_5%_8%] before:-z-1 before:rounded-[46%_54%_35%_48%] before:bg-mint before:content-[''] dark:before:opacity-40 max-sm:max-w-60"
       >
         <div
-          class="aspect-[929/1693] w-full max-w-60 bg-ink [mask:var(--bear-image)_center/contain_no-repeat] max-sm:w-35"
+          class="aspect-929/1693 w-full max-w-60 bg-ink [mask:var(--bear-image)_center/contain_no-repeat] max-sm:w-35"
           style={`--bear-image: url("${bear.src}")`}
           role="img"
           aria-label="ShellWen 的手绘小熊，穿着连帽卫衣和运动鞋，手插口袋，眨眼微笑"

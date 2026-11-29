@@ -9,7 +9,7 @@ const { headings, class: className, ...restProps } = Astro.props
 <nav
   aria-label="文章目录"
   {...restProps}
-  class:list={['article-toc mb-10 border-y border-line py-6 text-sm leading-relaxed max-sm:mb-6 max-sm:py-0', className]}
+  class:list={['article-toc mb-10 border-y border-line py-6 text-sm/relaxed max-sm:mb-6 max-sm:py-0', className]}
 >
   <details class="group">
     <summary
@@ -20,7 +20,7 @@ const { headings, class: className, ...restProps } = Astro.props
     <ul class="m-0 list-none p-0">
       {headings.map((heading) => (
         <li
-          class="ps-[min(calc(var(--toc-depth)_*_--spacing(3.5)),--spacing(14))]"
+          class="ps-[min(calc(var(--toc-depth)*(--spacing(3.5))),--spacing(14))]"
           style={`--toc-depth: ${String(heading.depth - 1)}`}
         >
           <a

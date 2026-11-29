@@ -17,7 +17,7 @@ const posts = await getCollection('post')
   <main id="main-content" class="page-shell pt-12 pb-16 max-sm:pt-6 max-sm:pb-10" slot="body" data-pagefind-body>
     <header class="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-0">
       <div>
-        <h1 class="my-3 text-3xl leading-snug font-semibold tracking-tight sm:text-4xl max-sm:my-0" data-pagefind-meta="title">文章</h1>
+        <h1 class="my-3 font-semibold tracking-tight text-3xl/snug sm:text-4xl max-sm:my-0" data-pagefind-meta="title">文章</h1>
       </div>
       <div class="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
         <span>{posts.length} 篇文章</span>
@@ -38,7 +38,7 @@ const posts = await getCollection('post')
         <section class="mt-12 first-of-type:mt-0 max-sm:mt-8 max-sm:first-of-type:mt-0" aria-labelledby={`category-${category.id}`}>
           <header class="mb-6 flex items-end justify-between gap-6 max-sm:mb-4 max-sm:items-start max-sm:gap-4">
             <div>
-              <h2 class="text-2xl leading-snug" id={`category-${category.id}`} transition:name={`category-name-${category.id}`}>
+              <h2 class="text-2xl/snug" id={`category-${category.id}`} transition:name={`category-name-${category.id}`}>
                 <a class="inline-block min-h-11 py-1 no-underline hover:text-accent" href={`/blog/${category.id}/`}>
                   {category.data.name} <span class="text-lg text-accent" aria-hidden="true">↗</span>
                 </a>
