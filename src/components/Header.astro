@@ -3,7 +3,6 @@ import HeaderLink from './HeaderLink.astro'
 import HeaderControls from './HeaderControls.svelte'
 import type { HTMLAttributes } from 'astro/types'
 import Search from 'astro-pagefind/components/Search.astro'
-import '@/styles/pagefind-ui.css'
 import IconClose from '~icons/material-symbols/close'
 
 type Props = HTMLAttributes<'div'>
@@ -11,10 +10,24 @@ type Props = HTMLAttributes<'div'>
 const { class: propClass, ...props } = Astro.props
 ---
 
-<header class:list={['site-header', propClass]} transition:name="header" transition:animate="none" {...props}>
-  <div class="header-inner page-shell">
-    <a class="brand" href="/" aria-label="ShellWen 首页">ShellWen<span aria-hidden="true">.</span></a>
-    <nav class="primary-nav" aria-label="主要导航">
+<header
+  class:list={['sticky top-0 z-50 bg-canvas/92 backdrop-blur-lg', propClass]}
+  transition:name="header"
+  transition:animate="none"
+  {...props}
+>
+  <div class="page-shell flex min-h-22 items-center gap-6 max-sm:grid max-sm:min-h-0 max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:grid-rows-[minmax(--spacing(14),auto)_minmax(--spacing(11),auto)] max-sm:gap-x-2 max-sm:gap-y-0 max-sm:pt-0 max-sm:pb-2">
+    <a
+      class="inline-flex min-h-11 items-center text-xl font-extrabold tracking-tighter text-ink no-underline max-xs:text-base"
+      href="/"
+      aria-label="ShellWen 首页"
+    >
+      ShellWen<span class="text-accent" aria-hidden="true">.</span>
+    </a>
+    <nav
+      class="ml-auto flex items-center gap-2 max-sm:col-span-full max-sm:row-start-2 max-sm:m-0 max-sm:w-full max-sm:justify-center max-sm:gap-4"
+      aria-label="主要导航"
+    >
       <HeaderLink href="/">首页</HeaderLink>
       <HeaderLink href="/blog">文章</HeaderLink>
       <HeaderLink href="/about">关于</HeaderLink>
@@ -23,22 +36,22 @@ const { class: propClass, ...props } = Astro.props
   </div>
 </header>
 
-<dialog id="site-search-modal" class="dialog-panel" aria-labelledby="site-search-title" aria-describedby="site-search-description">
-  <div class="search-heading">
-    <h2 id="site-search-title">站内搜索</h2>
+<dialog id="site-search-modal" class="dialog-panel max-sm:p-5" aria-labelledby="site-search-title" aria-describedby="site-search-description">
+  <div class="flex items-center justify-between gap-4 [&_svg]:size-6">
+    <h2 id="site-search-title" class="text-2xl">站内搜索</h2>
     <form method="dialog">
       <button class="icon-button" type="submit" aria-label="关闭搜索" title="关闭搜索（Esc）">
         <IconClose aria-hidden="true" />
       </button>
     </form>
   </div>
-  <p id="site-search-description">按 Esc 关闭。</p>
+  <p id="site-search-description" class="mt-2 mb-6 text-sm text-muted">按 Esc 关闭。</p>
   <Search
     className="site-search"
     configOptions={{ lang: 'zh-CN' }}
     searchboxOptions={{ shortcut: 'none', 'hide-shortcut': 'true', 'show-keyboard-hints': 'false' }}
   />
-  <div class="search-actions">
+  <div class="mt-4 flex justify-end">
     <button class="button button-quiet" type="button" data-search-clear>清除搜索</button>
   </div>
 </dialog>
@@ -129,34 +142,3 @@ const { class: propClass, ...props } = Astro.props
     document.removeEventListener('astro:page-load', initSearch)
   })
 </script>
-
-<style>
-  @reference '../styles/global.css';
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
-    backdrop-filter: blur(16px);
-  }
-  .header-inner { display: flex; min-height: 88px; align-items: center; gap: 24px; }
-  .brand { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-ink); font-size: 20px; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
-  .brand span { color: var(--color-accent); }
-  .primary-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-  .search-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .search-heading h2 { font-size: 24px; }
-  .search-heading svg { width: 24px; height: 24px; }
-  #site-search-description { margin-top: 8px; margin-bottom: 24px; color: var(--color-muted); font-size: 14px; }
-  .search-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
-
-  @media (max-width: 639px) {
-    .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(56px, auto) minmax(44px, auto); min-height: 0; gap: 0 8px; padding-top: 0; padding-bottom: 8px; }
-    .primary-nav { display: flex; justify-content: center; grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 16px; margin: 0; }
-    #site-search-modal { padding: 20px; }
-  }
-
-  @media (max-width: 359px) {
-    .brand { font-size: 16px; }
-  }
-</style>

@@ -11,7 +11,6 @@ import type { MarkdownHeading } from 'astro'
 import IconCalendarToday from '~icons/material-symbols/calendar-today'
 import IconHistory from '~icons/material-symbols/history'
 import IconTimer from '~icons/material-symbols/timer'
-import '../styles/article.css'
 
 type Props = {
   slug: string
@@ -25,28 +24,34 @@ type Props = {
 
 const { slug, title, description, pubDate, updatedDate, headings, minutesRead } = Astro.props
 const term = `${title} | ${slug}`
+const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:shrink-0'
 ---
 
 <BaseLayout title={`${title} | ${SITE_TITLE}`} description={description} pubDate={pubDate}>
   <Header slot="header" />
-  <main id="main-content" slot="body" class="page-shell reading-page" data-pagefind-body>
-    <article id="article-content" class="reading-article" aria-labelledby="article-title">
-      <header class="article-header">
-        <h1 id="article-title" transition:name={`title-${slug}`} data-pagefind-meta="title">
+  <main id="main-content" slot="body" class="page-shell pt-16 pb-20 max-sm:pt-6 max-sm:pb-12" data-pagefind-body>
+    <article id="article-content" class="mx-auto w-full max-w-180 min-w-0" aria-labelledby="article-title">
+      <header class="mb-10 max-sm:mb-6">
+        <h1
+          id="article-title"
+          class="mt-4 mb-6 text-4xl leading-tight font-bold tracking-tight wrap-anywhere sm:text-5xl max-sm:mt-0 max-sm:mb-5 max-sm:text-3xl max-sm:leading-snug"
+          transition:name={`title-${slug}`}
+          data-pagefind-meta="title"
+        >
           {title}
         </h1>
-        <div id="article-metadata" class="article-metadata">
-          <div id="pub-date" transition:name={`pub-date-${slug}`} class="metadata-item" title="最初发布日期">
+        <div id="article-metadata" class="flex flex-wrap gap-x-6 gap-y-2 text-sm leading-relaxed text-muted max-sm:gap-x-4 max-sm:text-xs">
+          <div id="pub-date" transition:name={`pub-date-${slug}`} class={metadataItemClass} title="最初发布日期">
             <IconCalendarToday aria-hidden="true" />
             <span class="sr-only">发布于 </span>
             <FormattedDate date={pubDate} />
           </div>
-          <div id="updated-date" transition:name={`updated-date-${slug}`} class="metadata-item" title="上次更新日期">
+          <div id="updated-date" transition:name={`updated-date-${slug}`} class={metadataItemClass} title="上次更新日期">
             <IconHistory aria-hidden="true" />
             <span class="sr-only">更新于 </span>
             <FormattedDate date={updatedDate} />
           </div>
-          <div id="minutes-read" transition:name={`minutes-read-${slug}`} class="metadata-item" title="预计阅读时间">
+          <div id="minutes-read" transition:name={`minutes-read-${slug}`} class={metadataItemClass} title="预计阅读时间">
             <IconTimer aria-hidden="true" />
             {minutesRead}
           </div>
@@ -58,9 +63,9 @@ const term = `${title} | ${slug}`
           <slot />
         </div>
       </div>
-      <footer class="article-license" aria-labelledby="copyright-notice">
-        <h2 id="copyright-notice" class="article-section-title">版权声明</h2>
-        <p id="copyright-text">
+      <footer class="mt-12 border-t border-line pt-7" aria-labelledby="copyright-notice">
+        <h2 id="copyright-notice" class="mb-4 text-xl leading-snug font-semibold">版权声明</h2>
+        <p id="copyright-text" class="text-sm leading-relaxed text-muted">
           本页面内容，除特别声明外，均采用{' '}
           <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer" class="link">
             CC BY-NC-SA 4.0 Deed
@@ -68,10 +73,10 @@ const term = `${title} | ${slug}`
           协议授权。
         </p>
       </footer>
-      <section class="article-comments" aria-labelledby="comments-area-divider" data-pagefind-ignore>
-        <h2 id="comments-area-divider" class="article-section-title">评论区</h2>
+      <section class="mt-12 border-t border-line pt-7" aria-labelledby="comments-area-divider" data-pagefind-ignore>
+        <h2 id="comments-area-divider" class="mb-4 text-xl leading-snug font-semibold">评论区</h2>
         <Comments id="comments-area" term={term} client:only="svelte" />
-        <noscript id="comments-area-noscript">
+        <noscript id="comments-area-noscript" class="text-sm leading-relaxed text-muted">
           评论区需要 JavaScript 支持，但您的浏览器不支持 JavaScript 或 JavaScript 被禁用了。
           <br />
           请开启 JavaScript 或者使用支持 JavaScript 的浏览器。
@@ -81,92 +86,3 @@ const term = `${title} | ${slug}`
   </main>
   <Footer slot="footer" />
 </BaseLayout>
-
-<style>
-  .reading-page {
-    padding-block: 64px 80px;
-  }
-
-  .reading-article {
-    width: 100%;
-    max-width: 720px;
-    min-width: 0;
-    margin-inline: auto;
-  }
-
-  .article-header {
-    margin-bottom: 40px;
-  }
-
-  .article-header h1 {
-    margin-block: 16px 24px;
-    font-size: clamp(36px, 4vw, 48px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -.01em;
-    overflow-wrap: anywhere;
-  }
-
-  .article-metadata {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .metadata-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .metadata-item :global(svg) {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-  }
-
-  .article-license,
-  .article-comments {
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-line);
-  }
-
-  .article-section-title {
-    margin-bottom: 16px;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .article-license p,
-  .article-comments noscript {
-    color: var(--color-muted);
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  @media (max-width: 639px) {
-    .reading-page {
-      padding-block: 24px 48px;
-    }
-
-    .article-header {
-      margin-bottom: 24px;
-    }
-
-    .article-header h1 {
-      margin-block: 0 20px;
-      font-size: clamp(28px, 7.5vw, 32px);
-      line-height: 1.3;
-    }
-
-    .article-metadata {
-      gap: 8px 16px;
-      font-size: 13px;
-    }
-  }
-</style>

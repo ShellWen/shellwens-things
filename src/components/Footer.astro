@@ -10,14 +10,21 @@ import IconTwitter from '~icons/simple-icons/twitter'
 const today = new Date()
 const year = today.getFullYear()
 const commitLabel = import.meta.env.PUBLIC_COMMIT_LABEL
+const headingClass = 'mb-3 text-sm font-semibold text-ink'
+const footerLinkClass =
+  'inline-flex min-h-11 items-center text-inherit no-underline hover:text-accent hover:underline hover:underline-offset-5'
 ---
 
-<footer class="site-footer" transition:name="footer" transition:animate="none">
+<footer
+  class="mt-16 border-t border-line pt-10 pb-6 text-sm leading-relaxed text-muted max-md:mt-12 max-md:pt-8"
+  transition:name="footer"
+  transition:animate="none"
+>
   <div class="page-shell">
-    <div class="footer-sections">
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto] gap-8 max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-6">
       <nav aria-label="联系方式">
-        <h2>联系方式</h2>
-        <div class="social-links">
+        <h2 class={headingClass}>联系方式</h2>
+        <div class="-ml-2.5 flex max-w-70 flex-wrap gap-1 [&_svg]:size-5.5 [&_svg]:shrink-0">
           <a class="icon-button" href="https://github.com/ShellWen" target="_blank" rel="noreferrer" title="GitHub：@ShellWen">
             <span class="sr-only">在 GitHub 上关注我：@ShellWen</span>
             <IconGithub aria-hidden="true" />
@@ -44,51 +51,39 @@ const commitLabel = import.meta.env.PUBLIC_COMMIT_LABEL
           </a>
         </div>
       </nav>
-      <nav class="legal" aria-label="声明">
-        <h2>声明</h2>
+      <nav class="max-md:col-span-full max-md:row-start-2 [&_p]:wrap-anywhere" aria-label="声明">
+        <h2 class={headingClass}>声明</h2>
         <p>
           GPG 密钥指纹：
-          <a class="footer-link fingerprint" href="https://keys.openpgp.org/vks/v1/by-fingerprint/702F43996B585D7EA231633551AA58935AFE6617" target="_blank" rel="noreferrer">51AA 5893 5AFE 6617</a>
+          <a
+            class:list={[footerLinkClass, 'font-mono text-xs']}
+            href="https://keys.openpgp.org/vks/v1/by-fingerprint/702F43996B585D7EA231633551AA58935AFE6617"
+            target="_blank"
+            rel="noreferrer"
+          >
+            51AA 5893 5AFE 6617
+          </a>
         </p>
         <p>&copy; {year} ShellWen. All rights reserved.</p>
         <p>
           本站源码位于{' '}
-          <a class="footer-link" href="https://github.com/ShellWen/shellwens-things" target="_blank" rel="noreferrer">GitHub.com/ShellWen/shellwens-things</a>。
+          <a class={footerLinkClass} href="https://github.com/ShellWen/shellwens-things" target="_blank" rel="noreferrer">
+            GitHub.com/ShellWen/shellwens-things
+          </a>。
         </p>
       </nav>
       <nav aria-label="Feed">
-        <h2>Feed</h2>
-        <a class="footer-link feed-link" href="/rss.xml"><IconRssFeed aria-hidden="true" /><span>RSS 订阅</span></a>
+        <h2 class={headingClass}>Feed</h2>
+        <a class:list={[footerLinkClass, 'gap-2 [&_svg]:size-5.5 [&_svg]:shrink-0']} href="/rss.xml">
+          <IconRssFeed aria-hidden="true" />
+          <span>RSS 订阅</span>
+        </a>
       </nav>
     </div>
-    <div class="footer-bottom">
-      <a class="footer-link" href="https://note.glassfoxowo.com/" target="_blank" rel="noreferrer">被驯服的狐狸玻狸🦊♥️🐻</a>
-      <a class="footer-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">赣 ICP 备 2021003054 号-3</a>
-      {commitLabel && <span class="revision">rev. {commitLabel}</span>}
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-0 border-t border-line pt-4 max-md:flex-col max-md:items-start">
+      <a class={footerLinkClass} href="https://note.glassfoxowo.com/" target="_blank" rel="noreferrer">被驯服的狐狸玻狸🦊♥️🐻</a>
+      <a class={footerLinkClass} href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">赣 ICP 备 2021003054 号-3</a>
+      {commitLabel && <span class="font-mono text-xs wrap-anywhere">rev. {commitLabel}</span>}
     </div>
   </div>
 </footer>
-
-<style>
-  @reference '../styles/global.css';
-
-  .site-footer { margin-top: 64px; padding-block: 40px 24px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 14px; line-height: 1.7; }
-  .footer-sections { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto; gap: 32px; }
-  h2 { margin-bottom: 12px; color: var(--color-ink); font-size: 14px; font-weight: 650; }
-  .social-links { display: flex; max-width: 280px; flex-wrap: wrap; gap: 4px; margin-left: -10px; }
-  .social-links svg, .feed-link svg { width: 22px; height: 22px; flex-shrink: 0; }
-  .legal p { overflow-wrap: anywhere; }
-  .footer-link { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: none; }
-  .footer-link:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 5px; }
-  .fingerprint, .revision { font-family: var(--font-mono); font-size: 12px; }
-  .feed-link { gap: 8px; }
-  .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--color-line); }
-  .revision { overflow-wrap: anywhere; }
-
-  @media (max-width: 767px) {
-    .footer-sections { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
-    .legal { grid-row: 2; grid-column: 1 / -1; }
-    .site-footer { margin-top: 48px; padding-top: 32px; }
-    .footer-bottom { align-items: flex-start; flex-direction: column; }
-  }
-</style>

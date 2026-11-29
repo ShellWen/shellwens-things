@@ -21,8 +21,8 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION, image, pubDate } = A
     <BaseHead {title} {description} {image} {pubDate} />
     <ClientRouter />
   </head>
-  <body class="site-layout">
-    <a class="skip-link button button-primary" href="#main-content">跳到主要内容</a>
+  <body class="site-layout flex min-h-dvh flex-col">
+    <a class="button button-primary fixed top-3 left-5 z-100 -translate-y-24 focus:translate-y-0" href="#main-content">跳到主要内容</a>
     <script>
       import { theme, type ThemeType } from '@/lib/store/theme'
 
@@ -57,18 +57,9 @@ const { title = SITE_TITLE, description = SITE_DESCRIPTION, image, pubDate } = A
       }
     </script>
     <slot name="header" />
-    <div class="site-body">
+    <div class="flex flex-1 flex-col">
       <slot name="body" />
     </div>
     <slot name="footer" />
   </body>
 </html>
-
-<style>
-  @reference '../styles/global.css';
-
-  .site-layout { display: flex; min-height: 100dvh; flex-direction: column; }
-  .site-body { display: flex; min-height: 50vh; flex: 1; flex-direction: column; }
-  .skip-link { position: fixed; top: 12px; left: 20px; z-index: 100; transform: translateY(-200%); }
-  .skip-link:focus { transform: translateY(0); }
-</style>

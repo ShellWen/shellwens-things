@@ -2,8 +2,8 @@
   import { gridListSwitcherState } from '@/lib/store/grid-list-switcher'
 </script>
 
-<div class={`post-view ${$gridListSwitcherState === 'grid' ? 'view-grid' : 'view-list'}`}>
-  <div class="segmented-control view-controls" role="group" aria-label="文章显示方式">
+<div class={`flex w-full min-w-0 flex-col gap-6 max-sm:gap-4 ${$gridListSwitcherState === 'grid' ? 'view-grid' : 'view-list'}`}>
+  <div class="segmented-control self-end" role="group" aria-label="文章显示方式">
     <button
       class="button button-quiet"
       type="button"
@@ -21,21 +21,3 @@
   </div>
   <slot />
 </div>
-
-<style>
-  .post-view {
-    display: flex;
-    width: 100%;
-    min-width: 0;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .view-controls {
-    align-self: end;
-  }
-  @media (max-width: 639px) {
-    .post-view {
-      gap: 16px;
-    }
-  }
-</style>

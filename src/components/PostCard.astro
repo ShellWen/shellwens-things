@@ -6,14 +6,25 @@ import type { HTMLAttributes } from 'astro/types'
 
 interface Props extends HTMLAttributes<'a'> {
   post: CollectionEntry<'post'>
+  featured?: boolean
 }
 
-const { post, class: className = '', ...rest } = Astro.props
+const { post, featured = false, class: className = '', ...rest } = Astro.props
 const minutesRead = getReadingTime(post.body)
 ---
 
-<a href={`/blog/${post.data.category.id}/${post.id}/`} class:list={['post-card', className]} {...rest}>
-  <div class="post-card-dates">
+<a
+  href={`/blog/${post.data.category.id}/${post.id}/`}
+  class:list={[
+    'group flex h-full min-w-0 flex-col items-start text-ink no-underline',
+    featured
+      ? 'gap-5 rounded-panel bg-accent-soft p-7 max-sm:gap-3 max-sm:p-5 view-grid:border view-grid:border-line view-grid:bg-surface view-grid:p-6 view-grid:max-sm:gap-3 view-grid:max-sm:p-5'
+      : 'gap-3 px-2 py-7 max-sm:gap-2.5 max-sm:px-0 max-sm:py-5 view-grid:rounded-panel view-grid:border view-grid:border-line view-grid:bg-surface view-grid:p-6 view-grid:max-sm:gap-4 view-grid:max-sm:p-5',
+    className,
+  ]}
+  {...rest}
+>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs leading-relaxed text-muted">
     <span transition:name={`pub-date-${post.id}`} title="最初发布日期">
       <span class="sr-only">发布于 </span><FormattedDate date={post.data.pubDate} />
     </span>
@@ -21,91 +32,21 @@ const minutesRead = getReadingTime(post.body)
       <span>更新 </span><FormattedDate date={post.data.updatedDate} />
     </span>
   </div>
-  <h3 class="post-card-title" transition:name={`title-${post.id}`}>
-    {post.data.title} <span class="post-card-arrow" aria-hidden="true">↗</span>
+  <h3
+    class:list={[
+      'font-semibold wrap-anywhere group-hover:text-accent group-hover:underline group-hover:underline-offset-5',
+      featured ? 'text-2xl leading-snug tracking-tight sm:text-3xl' : 'text-xl leading-normal',
+    ]}
+    transition:name={`title-${post.id}`}
+  >
+    {post.data.title}
+    {!featured && (
+      <span class="text-base whitespace-nowrap text-accent" aria-hidden="true">
+        {' '}↗
+      </span>
+    )}
   </h3>
-  <span class="post-card-reading" transition:name={`minutes-read-${post.id}`} title="预计阅读时间">{minutesRead}</span>
+  <span class="mt-auto text-sm text-muted" transition:name={`minutes-read-${post.id}`} title="预计阅读时间">
+    {minutesRead}
+  </span>
 </a>
-
-<style>
-  .post-card {
-    display: flex;
-    min-width: 0;
-    height: 100%;
-    flex-direction: column;
-    align-items: start;
-    gap: 12px;
-    padding: 28px 8px;
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-  .post-card-dates {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 16px;
-    color: var(--color-muted);
-    font-size: 12px;
-    font-family: var(--font-mono);
-    line-height: 1.6;
-  }
-  .post-card-title {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-  }
-  .post-card:hover .post-card-title {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-  .post-card-arrow {
-    color: var(--color-accent);
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  .post-card-reading {
-    margin-top: auto;
-    color: var(--color-muted);
-    font-size: 14px;
-  }
-  .post-card.post-featured {
-    gap: 20px;
-    padding: 28px;
-    border-radius: var(--radius-panel);
-    background: var(--color-accent-soft);
-  }
-  .post-featured .post-card-title {
-    font-size: clamp(24px, 3vw, 34px);
-    font-weight: 650;
-    line-height: 1.4;
-    letter-spacing: -.01em;
-  }
-  .post-featured .post-card-arrow {
-    display: none;
-  }
-  :global(.view-grid) .post-card {
-    padding: 24px;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-panel);
-    background: var(--color-surface);
-  }
-  @media (max-width: 639px) {
-    .post-card {
-      gap: 10px;
-      padding: 20px 0;
-    }
-    .post-card.post-featured,
-    :global(.view-grid) .post-card {
-      gap: 16px;
-      padding: 20px;
-    }
-    .post-card.post-featured {
-      gap: 12px;
-    }
-    .post-card-title {
-      font-size: 20px;
-    }
-  }
-</style>

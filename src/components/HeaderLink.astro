@@ -10,25 +10,14 @@ const path = pathname.replace(/\/$/, '') || '/'
 const isActive = href === path || (href !== '/' && typeof href === 'string' && path.startsWith(`${href}/`))
 ---
 
-<a href={href} class:list={['nav-link', className]} aria-current={isActive ? 'page' : undefined} {...props}>
+<a
+  href={href}
+  class:list={[
+    'inline-flex min-h-11 items-center justify-center rounded-tag px-4 text-sm text-muted no-underline transition-colors duration-180 ease-gentle hover:bg-soft hover:text-accent aria-[current=page]:bg-accent-soft aria-[current=page]:font-semibold aria-[current=page]:text-accent',
+    className,
+  ]}
+  aria-current={isActive ? 'page' : undefined}
+  {...props}
+>
   <slot />
 </a>
-
-<style>
-  @reference '../styles/global.css';
-
-  .nav-link {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    padding-inline: 16px;
-    border-radius: var(--radius-tag);
-    color: var(--color-muted);
-    font-size: 14px;
-    text-decoration: none;
-    transition: background-color 180ms var(--ease-gentle), color 180ms var(--ease-gentle);
-  }
-  .nav-link:hover { background: var(--color-soft); color: var(--color-accent); }
-  .nav-link[aria-current='page'] { background: var(--color-accent-soft); color: var(--color-accent); font-weight: 650; }
-</style>

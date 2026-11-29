@@ -33,7 +33,7 @@
   }
 </script>
 
-<div class="header-tools">
+<div class="flex items-center gap-1 [&_svg]:size-5">
   <button
     class="icon-button"
     type="button"
@@ -46,9 +46,9 @@
   >
     <IconSearch aria-hidden="true" />
   </button>
-  <div class="segmented-control" role="group" aria-label="主题选择">
+  <div class="segmented-control max-sm:gap-0 max-sm:bg-transparent max-sm:p-0 max-sm:[&_svg]:size-4" role="group" aria-label="主题选择">
     <button
-      class="icon-button"
+      class="icon-button max-sm:border-6 max-sm:border-solid max-sm:border-transparent max-sm:bg-clip-padding"
       type="button"
       aria-label="跟随系统"
       aria-pressed={currentMode === 'system'}
@@ -58,7 +58,7 @@
       <IconBrightnessAuto aria-hidden="true" />
     </button>
     <button
-      class="icon-button"
+      class="icon-button max-sm:border-6 max-sm:border-solid max-sm:border-transparent max-sm:bg-clip-padding"
       type="button"
       aria-label="浅色"
       aria-pressed={currentMode === 'light'}
@@ -68,7 +68,7 @@
       <IconLightMode aria-hidden="true" />
     </button>
     <button
-      class="icon-button"
+      class="icon-button max-sm:border-6 max-sm:border-solid max-sm:border-transparent max-sm:bg-clip-padding"
       type="button"
       aria-label="深色"
       aria-pressed={currentMode === 'dark'}
@@ -79,16 +79,3 @@
     </button>
   </div>
 </div>
-
-<style>
-  @reference '../styles/global.css';
-
-  .header-tools { display: flex; align-items: center; gap: 4px; }
-  .header-tools :global(svg) { width: 20px; height: 20px; }
-
-  @media (max-width: 639px) {
-    .segmented-control { gap: 0; padding: 0; background: transparent; }
-    .segmented-control .icon-button { border: 6px solid transparent; background-clip: padding-box; }
-    .segmented-control :global(svg) { width: 16px; height: 16px; }
-  }
-</style>

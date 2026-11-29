@@ -6,13 +6,29 @@ type Props = TocProps & HTMLAttributes<'nav'>
 const { headings, class: className, ...restProps } = Astro.props
 ---
 
-<nav aria-label="文章目录" {...restProps} class:list={['article-toc', className]}>
-  <details>
-    <summary class="toc-title">文章目录</summary>
-    <ul>
+<nav
+  aria-label="文章目录"
+  {...restProps}
+  class:list={['article-toc mb-10 border-y border-line py-6 text-sm leading-relaxed max-sm:mb-6 max-sm:py-0', className]}
+>
+  <details class="group">
+    <summary
+      class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink outline-offset-3 focus-visible:outline-2 focus-visible:outline-accent group-open:mb-3 [&::-webkit-details-marker]:hidden after:me-1 after:size-2 after:shrink-0 after:rotate-45 after:border-r-2 after:border-b-2 after:border-current after:content-[''] group-open:after:rotate-225"
+    >
+      文章目录
+    </summary>
+    <ul class="m-0 list-none p-0">
       {headings.map((heading) => (
-        <li style={`--toc-depth: ${heading.depth - 1}`}>
-          <a href={`#${heading.slug}`}>{heading.text}</a>
+        <li
+          class="ps-[min(calc(var(--toc-depth)_*_--spacing(3.5)),--spacing(14))]"
+          style={`--toc-depth: ${String(heading.depth - 1)}`}
+        >
+          <a
+            class="flex min-h-11 w-fit max-w-full items-center rounded-xs py-2 text-muted wrap-anywhere no-underline underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+            href={`#${heading.slug}`}
+          >
+            {heading.text}
+          </a>
         </li>
       ))}
     </ul>
@@ -36,90 +52,3 @@ const { headings, class: className, ...restProps } = Astro.props
     desktop.removeEventListener('change', syncToc)
   })
 </script>
-
-<style>
-  .article-toc {
-    margin-bottom: 40px;
-    padding-block: 24px;
-    border-block: 1px solid var(--color-line);
-    font-size: 14px;
-    line-height: 1.8;
-  }
-
-  .toc-title {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    justify-content: space-between;
-    gap: 16px;
-    color: var(--color-ink);
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .toc-title::-webkit-details-marker {
-    display: none;
-  }
-
-  .toc-title::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    margin-inline-end: 4px;
-    flex-shrink: 0;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg);
-  }
-
-  details[open] .toc-title {
-    margin-bottom: 12px;
-  }
-
-  details[open] .toc-title::after {
-    transform: rotate(225deg);
-  }
-
-  .article-toc ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .article-toc li {
-    padding-inline-start: min(calc(var(--toc-depth) * 14px), 56px);
-  }
-
-  .article-toc a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    width: fit-content;
-    max-width: 100%;
-    padding-block: 8px;
-    border-radius: 2px;
-    color: var(--color-muted);
-    overflow-wrap: anywhere;
-    text-decoration: none;
-    text-underline-offset: 4px;
-  }
-
-  .article-toc a:hover {
-    color: var(--color-accent);
-    text-decoration: underline;
-  }
-
-  .toc-title:focus-visible,
-  .article-toc a:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-
-  @media (max-width: 639px) {
-    .article-toc {
-      margin-bottom: 24px;
-      padding-block: 0;
-    }
-  }
-</style>

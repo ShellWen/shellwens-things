@@ -1,11 +1,14 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+@plugin './plugins/article-prose.ts';
+@plugin './plugins/pagefind-ui.ts';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 @custom-variant view-grid (&:where(.view-grid *));
 @custom-variant view-list (&:where(.view-list *));
 
 @theme static {
+  --breakpoint-xs: 22.5rem;
   --color-canvas: #faf8f5;
   --color-surface: #ffffff;
   --color-soft: #f1ece7;
@@ -104,20 +107,20 @@
   @apply flex items-end justify-between gap-6 mb-8 max-sm:block max-sm:mb-6;
   & > * { @apply min-w-0; }
   & > div > p { @apply mb-3; }
-  & > p { @apply max-w-[26rem] flex-[0_1_42%] text-muted text-[14px] leading-[1.8] max-sm:mt-4 max-sm:max-w-none; }
+  & > p { @apply max-w-104 flex-[0_1_42%] text-muted text-sm leading-relaxed max-sm:mt-4 max-sm:max-w-none; }
 }
 @utility eyebrow {
-  @apply text-muted font-sans text-[12px] leading-[1.5] tracking-[.01em];
+  @apply text-muted font-sans text-xs leading-normal tracking-wide;
 }
 @utility panel {
   @apply min-w-0 bg-surface border border-solid border-line rounded-panel p-6 max-sm:p-5;
 }
 @utility button {
-  @apply inline-flex items-center justify-center gap-2 min-h-11 max-w-full px-4 py-2.5 border border-solid border-control rounded-control bg-surface text-ink font-sans text-[14px] leading-[1.6] font-semibold no-underline text-center transition-[background-color,border-color] duration-[140ms] ease-gentle;
+  @apply inline-flex items-center justify-center gap-2 min-h-11 max-w-full px-4 py-2.5 border border-solid border-control rounded-control bg-surface text-ink font-sans text-sm leading-relaxed font-semibold no-underline text-center transition-[background-color,border-color] duration-140 ease-gentle;
   &:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']) { @apply bg-soft; }
   &:is(:disabled, [aria-disabled='true']) { @apply cursor-not-allowed text-muted bg-soft border-line no-underline; }
   &:active:not(:disabled):not([aria-disabled='true']) { box-shadow: inset 0 0 0 2px currentColor; }
-  &:is(a) > span[aria-hidden='true'] { @apply transition-transform duration-[140ms] ease-gentle; }
+  &:is(a) > span[aria-hidden='true'] { @apply transition-transform duration-140 ease-gentle; }
   &:is(a):hover:not([aria-disabled='true']) > span[aria-hidden='true'] { @apply translate-x-0.5 motion-reduce:translate-x-0; }
 }
 @utility button-primary {
@@ -129,10 +132,10 @@
   &:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']) { @apply bg-soft; }
 }
 @utility pill {
-  @apply inline-flex items-center rounded-tag bg-soft text-ink px-2.5 py-1 text-[12px] leading-[1.5];
+  @apply inline-flex items-center rounded-tag bg-soft text-ink px-2.5 py-1 text-xs leading-normal;
 }
 @utility field {
-  @apply w-full min-h-11 px-3 py-2.5 border border-solid border-control rounded-control bg-surface text-ink text-[16px] leading-[1.5];
+  @apply w-full min-h-11 px-3 py-2.5 border border-solid border-control rounded-control bg-surface text-ink text-base leading-normal;
   &::placeholder { @apply text-muted opacity-100; }
   &[aria-invalid='true'] { @apply border-danger; }
 }
@@ -143,15 +146,10 @@
   @apply w-full h-px m-0 border-0 bg-line;
 }
 @utility page-shell {
-  width: 100%;
-  max-width: 1120px;
-  margin-inline: auto;
-  padding-inline: 32px;
-  @media (width < 1024px) { padding-inline: 24px; }
-  @media (width < 640px) { padding-inline: 20px; }
+  @apply w-full max-w-280 mx-auto px-8 max-lg:px-6 max-sm:px-5;
 }
 @utility icon-button {
-  @apply inline-flex shrink-0 items-center justify-center size-11 rounded-tag bg-transparent text-muted transition-colors duration-[140ms] ease-gentle;
+  @apply inline-flex shrink-0 items-center justify-center size-11 rounded-tag bg-transparent text-muted transition-colors duration-140 ease-gentle;
   &:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']) { @apply bg-soft text-accent; }
   &:is(:disabled, [aria-disabled='true']) { @apply cursor-not-allowed text-muted bg-soft; }
 }
@@ -160,14 +158,6 @@
   & > [aria-pressed='true']:not(:disabled):not([aria-disabled='true']) { @apply bg-accent text-on-accent; }
 }
 @utility dialog-panel {
-  margin: auto;
-  width: min(640px, calc(100% - 40px));
-  max-height: calc(100dvh - 40px);
-  overflow: auto;
-  padding: 24px;
-  border: 1px solid var(--color-control);
-  border-radius: var(--radius-frame);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  @apply m-auto w-[calc(100%_-_--spacing(10))] max-w-160 max-h-[calc(100dvh_-_--spacing(10))] overflow-auto p-6 border border-control rounded-frame bg-surface text-ink;
   &::backdrop { background: rgb(36 31 29 / .55); }
 }
