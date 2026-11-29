@@ -74,7 +74,16 @@ const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_sv
         </p>
       </footer>
       <section class="mt-12 border-t border-line pt-7" aria-labelledby="comments-area-divider" data-pagefind-ignore>
-        <h2 id="comments-area-divider" class="mb-4 text-xl leading-snug font-semibold">评论区</h2>
+        <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="comments-area-divider" class="text-xl leading-snug font-semibold">评论区</h2>
+          <p class="ml-auto text-sm leading-relaxed text-muted">
+            由{' '}
+            <a href="https://giscus.app/zh-CN" target="_blank" rel="noopener noreferrer" class="link">
+              giscus
+            </a>{' '}
+            提供服务
+          </p>
+        </div>
         <Comments id="comments-area" term={term} client:only="svelte" />
         <noscript id="comments-area-noscript" class="text-sm leading-relaxed text-muted">
           评论区需要 JavaScript 支持，但您的浏览器不支持 JavaScript 或 JavaScript 被禁用了。
