@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 import Content from './Content.astro'
+import { ogPostPath } from '@/lib/og/paths'
 
 type Props = CollectionEntry<'post'>['data'] & {
   slug: string
@@ -9,9 +10,10 @@ type Props = CollectionEntry<'post'>['data'] & {
   minutesRead: string
 }
 
-const { slug, title, description, pubDate, updatedDate, headings, minutesRead } = Astro.props
+const { slug, title, description, pubDate, updatedDate, category, headings, minutesRead } = Astro.props
+const image = ogPostPath(category.id, slug)
 ---
 
-<Content {slug} {title} {description} {pubDate} {updatedDate} {headings} {minutesRead}>
+<Content {slug} {title} {description} {pubDate} {updatedDate} {headings} {minutesRead} {image}>
   <slot />
 </Content>

@@ -5,6 +5,7 @@ import Footer from '@/components/Footer.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PostCard from '@/components/PostCard.astro'
 import { sortCategoryBySortOrder, sortPostByPubDateDesc } from '@/lib/util/sorts'
+import { ogBlogPath } from '@/lib/og/paths'
 
 export const prerender = true
 
@@ -12,7 +13,7 @@ const categories = (await getCollection('category')).sort(sortCategoryBySortOrde
 const posts = await getCollection('post')
 ---
 
-<BaseLayout title="文章">
+<BaseLayout title="文章" image={ogBlogPath()}>
   <Header slot="header" />
   <main id="main-content" class="page-shell pt-12 pb-16 max-sm:pt-6 max-sm:pb-10" slot="body" data-pagefind-body>
     <header class="flex items-end justify-between gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-0">

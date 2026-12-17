@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 import Content from './Content.astro'
+import { ogPagePath } from '@/lib/og/paths'
 
 type Props = CollectionEntry<'page'>['data'] & {
   slug: string
@@ -10,8 +11,9 @@ type Props = CollectionEntry<'page'>['data'] & {
 }
 
 const { slug, title, description, pubDate, updatedDate, headings, minutesRead } = Astro.props
+const image = ogPagePath(slug)
 ---
 
-<Content {slug} {title} {description} {pubDate} {updatedDate} {headings} {minutesRead}>
+<Content {slug} {title} {description} {pubDate} {updatedDate} {headings} {minutesRead} {image}>
   <slot />
 </Content>

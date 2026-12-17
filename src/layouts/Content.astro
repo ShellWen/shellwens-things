@@ -20,14 +20,15 @@ type Props = {
   updatedDate: string
   headings: MarkdownHeading[]
   minutesRead: string
+  image?: string | ImageMetadata
 }
 
-const { slug, title, description, pubDate, updatedDate, headings, minutesRead } = Astro.props
+const { slug, title, description, pubDate, updatedDate, headings, minutesRead, image } = Astro.props
 const term = `${title} | ${slug}`
 const metadataItemClass = 'inline-flex items-center gap-1.5 [&_svg]:size-4 [&_svg]:shrink-0'
 ---
 
-<BaseLayout title={`${title} | ${SITE_TITLE}`} description={description} pubDate={pubDate}>
+<BaseLayout title={`${title} | ${SITE_TITLE}`} description={description} {image} pubDate={pubDate}>
   <Header slot="header" />
   <main id="main-content" slot="body" class="page-shell pt-16 pb-20 max-sm:pt-6 max-sm:pb-12" data-pagefind-body>
     <article id="article-content" class="mx-auto w-full max-w-180 min-w-0" aria-labelledby="article-title">
