@@ -6,7 +6,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import { sortPostByPubDateDesc } from '@/lib/util/sorts'
 import PostCard from '@/components/PostCard.astro'
 import GridListSwitcher from '@/components/GridListSwitcher.svelte'
-import { ogCategoryPath } from '@/lib/og/paths'
+import { ogCategoryId } from '@/lib/og/paths'
+import ogImages from 'virtual:og-images'
 
 export const prerender = true
 
@@ -31,7 +32,7 @@ type Props = {
 const { category, posts } = Astro.props
 ---
 
-<BaseLayout title={category.data.name} description={category.data.description} image={ogCategoryPath(category.id)}>
+<BaseLayout title={category.data.name} description={category.data.description} image={ogImages[ogCategoryId(category.id)]}>
   <Header slot="header" />
   <main id="main-content" class="page-shell pt-8 pb-16 max-sm:pt-4 max-sm:pb-10" slot="body" data-pagefind-body>
     <a class="link mb-6 inline-flex min-h-11 items-center gap-2 text-sm max-sm:mb-3" href="/blog">

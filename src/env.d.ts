@@ -15,3 +15,14 @@ declare namespace App {
     runtime: import('@astrojs/cloudflare').Runtime<object>['runtime']
   }
 }
+
+declare namespace Astro {
+  interface IntegrationHooks {
+    'og:collection': (context: import('astro/loaders').LoaderContext) => Promise<void>
+  }
+}
+
+declare module 'virtual:og-images' {
+  const images: Record<string, ImageMetadata>
+  export default images
+}

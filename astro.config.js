@@ -14,6 +14,7 @@ import Icons from 'unplugin-icons/vite'
 
 import { getGitRevision } from './git-revision.js'
 import { satteriContentLinks } from './satteri-links.js'
+import ogImages from './src/lib/og/integration.ts'
 
 const isVitest = Boolean(process.env.VITEST)
 const gitRevision = getGitRevision()
@@ -35,6 +36,7 @@ export default defineConfig({
         prerenderEnvironment: 'node', // FIXME: https://github.com/withastro/astro/issues/15923
       }),
   integrations: [
+    ogImages(),
     mdx(), // https://github.com/getsentry/sentry-javascript/issues/9777
     ...(() => {
       if (isLocalDev) {

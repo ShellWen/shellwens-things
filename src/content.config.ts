@@ -1,6 +1,46 @@
-import { glob } from 'astro/loaders'
+import { glob, type Loader } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection, reference } from 'astro:content'
+
+function ogGlob(options: Parameters<typeof glob>[0]): Loader {
+  const loader = glob(options)
+  return {
+    ...loader,
+    async load(context) {
+      const { store, config, watcher, logger } = context
+      const sync = config.integrations.find(({ name }) => name === 'og')?.hooks['og:collection']
+      if (!watcher || !sync) {
+        await loader.load(context)
+        return sync?.(context)
+      }
+
+      let loading = true
+      const refresh = () => {
+        if (loading) return
+        sync(context).catch((error: unknown) => {
+          logger.error(String(error))
+        })
+      }
+      await loader.load({
+        ...context,
+        store: {
+          ...store,
+          set(entry) {
+            const changed = store.set(entry)
+            if (changed) refresh()
+            return changed
+          },
+          delete(id) {
+            store.delete(id)
+            refresh()
+          },
+        },
+      })
+      loading = false
+      await sync(context)
+    },
+  }
+}
 
 const generateIdIgnorePath = ({ entry, data }: { entry: string; base: URL; data: Record<string, unknown> }) => {
   if (data.slug) {
@@ -13,7 +53,7 @@ const generateIdIgnorePath = ({ entry, data }: { entry: string; base: URL; data:
 }
 
 const post = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/post', generateId: generateIdIgnorePath }),
+  loader: ogGlob({ pattern: '**/*.{md,mdx}', base: './src/content/post', generateId: generateIdIgnorePath }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -24,7 +64,7 @@ const post = defineCollection({
 })
 
 const page = defineCollection({
-  loader: glob({
+  loader: ogGlob({
     pattern: '**/*.{md,mdx}',
     base: './src/content/page',
     generateId: generateIdIgnorePath,
@@ -38,7 +78,7 @@ const page = defineCollection({
 })
 
 const category = defineCollection({
-  loader: glob({ pattern: '**/*.yml', base: './src/content/category' }),
+  loader: ogGlob({ pattern: '**/*.yml', base: './src/content/category' }),
   schema: z.object({
     name: z.string(),
     description: z.string(),
