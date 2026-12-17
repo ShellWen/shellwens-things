@@ -10,6 +10,7 @@ binding = "ASSETS"
 [observability]
 enabled = true
 head_sampling_rate = 1
+redact_query_string = false
 
 [observability.logs]
 enabled = true
@@ -21,3 +22,6 @@ invocation_logs = true
 enabled = true
 persist = true
 head_sampling_rate = 1
+
+[observability.issues]
+enabled = true
